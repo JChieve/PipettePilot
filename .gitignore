@@ -1,0 +1,12 @@
+node_modules/
+dist/
+web/dist/
+.pio-venv/
+.pio-core/
+.pio/
+firmware/**/.pio/
+firmware/**/include/config.h
+.env
+data/
+*.log
+.DS_Store

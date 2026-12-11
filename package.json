@@ -1,0 +1,45 @@
+{
+  "name": "pipette-pilot",
+  "version": "0.1.0",
+  "description": "PipettePilot: Pi Agent + ESP32 wet-lab step-by-step assistant with HITL review, virtual ESP32 simulator, and ELN generator",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c cyan,magenta \"tsx watch src/server.ts\" \"vite --config web/vite.config.ts\"",
+    "dev:api": "tsx watch src/server.ts",
+    "dev:web": "vite --config web/vite.config.ts",
+    "start": "npm run build:web && tsx src/server.ts",
+    "serve": "tsx src/server.ts",
+    "cli": "tsx src/cli.ts",
+    "build": "tsc && npm run build:web",
+    "build:web": "vite build --config web/vite.config.ts",
+    "typecheck": "tsc --noEmit && tsc -p web",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@mariozechner/pi-agent-core": "latest",
+    "@mariozechner/pi-ai": "latest",
+    "@napi-rs/canvas": "^1.2.1",
+    "border-beam": "^1.4.1",
+    "bot-avatars": "^0.2.2",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "metal-fx": "^2.0.11",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "thinking-orbs": "^0.3.2",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.5.13",
+    "@vitejs/plugin-react": "^5.2.0",
+    "concurrently": "^10.1.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vite": "^7.3.8",
+    "vitest": "^3.0.5"
+  }
+}
